@@ -33,12 +33,10 @@ def test_key_is_sent(monkeypatch, capsys, key):
 	assert capsys.readouterr().out == ""
 
 
-@pytest.mark.parametrize("key", [None, ""])
-def test_no_key_warns_once_and_still_sends(monkeypatch, capsys, key):
-	module = load(monkeypatch, key)
-	assert "Authorization" not in send(module).headers
-	assert "Authorization" not in send(module).headers
-	assert capsys.readouterr().out.count("KEY_LUCOS_LOGANNE") == 1
+@pytest.mark.parametrize("key", [None, "", " \n"])
+def test_no_key_exits(monkeypatch, key):
+	with pytest.raises(SystemExit, match="KEY_LUCOS_LOGANNE environment variable not set"):
+		load(monkeypatch, key)
 
 
 @pytest.mark.parametrize("status", [401, 403])

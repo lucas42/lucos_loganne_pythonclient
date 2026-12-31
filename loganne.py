@@ -12,16 +12,15 @@ except KeyError:
 
 # Surrounding whitespace isn't valid in a header, and requests would include the value in its error
 KEY = os.environ.get("KEY_LUCOS_LOGANNE", "").strip()
+if not KEY:
+	sys.exit("\033[91mKEY_LUCOS_LOGANNE environment variable not set - needs to be a key for lucos_loganne, as provided by lucos_creds\033[0m")
 
 session = requests.Session()
 session.headers.update({
 	"User-Agent": SYSTEM,
 	"Content-Type": "application/json",
+	"Authorization": "Bearer {}".format(KEY),
 })
-if KEY:
-	session.headers["Authorization"] = "Bearer {}".format(KEY)
-else:
-	print("\033[93mKEY_LUCOS_LOGANNE environment variable not set - events will be sent without a key\033[0m", flush=True)
 
 VALID_LEVELS = {"detail", "routine", "notable", "headline"}
 

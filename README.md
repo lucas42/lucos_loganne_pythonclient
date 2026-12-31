@@ -6,10 +6,7 @@ The following environment variables must be set for the package to function:
 
 * `SYSTEM`: A unique identifier for the system or service sending the events. This is used as the `User-Agent` in the HTTP request and the `source` field in the loganne event.
 * `LOGANNE_ENDPOINT`: The full URL of the `/events` endpoint of a running `lucos_loganne` instance.
-
-The following should also be set:
-
-* `KEY_LUCOS_LOGANNE`: The key for Loganne, as provided by lucos_creds. It's sent with every event. Events are still sent without it, with a warning, but this will become an error.
+* `KEY_LUCOS_LOGANNE`: The key for Loganne, as provided by lucos_creds. It's sent with every event.
 
 ## API
 The package exposes a single function:
