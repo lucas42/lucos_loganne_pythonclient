@@ -1,4 +1,5 @@
 import importlib
+import socket
 from unittest import mock
 
 import pytest
@@ -54,3 +55,17 @@ def test_failure_to_send_does_not_raise_or_log_the_key(monkeypatch, capsys, key)
 	output = capsys.readouterr().out
 	assert "testEvent" in output
 	assert "secret" not in output
+
+
+def test_unresponsive_loganne_times_out(monkeypatch, capsys):
+	# Connections are accepted by the backlog, but nothing ever answers
+	with socket.create_server(("127.0.0.1", 0)) as server:
+		module = load(monkeypatch, "secret-key")
+		assert module.TIMEOUT_SECONDS == 5
+		module.TIMEOUT_SECONDS = 0.1
+		module.LOGANNE_ENDPOINT = "http://127.0.0.1:{}/events".format(server.getsockname()[1])
+		module.updateLoganne("testEvent", "A test", "routine")
+	output = capsys.readouterr().out
+	assert "testEvent event" in output
+	assert "timed out" in output
+	assert "secret-key" not in output

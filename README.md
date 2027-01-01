@@ -12,7 +12,7 @@ The following environment variables must be set for the package to function:
 The package exposes a single function:
 
 ### `updateLoganne(type, humanReadable, level, url=None, **extra_data)`
-Sends an event to the Loganne service.
+Sends an event to the Loganne service.  Failures are logged rather than raised, including Loganne not responding within 5 seconds.
 
 * **type** (str, required): The type of event being logged.
 * **humanReadable** (str, required): A description of the event that is easy for humans to understand.

@@ -23,6 +23,7 @@ session.headers.update({
 })
 
 VALID_LEVELS = {"detail", "routine", "notable", "headline"}
+TIMEOUT_SECONDS = 5
 
 def _log_error(message):
 	print("\033[91m [{}] ** {}\033[0m".format(datetime.now().isoformat(), message), flush=True)
@@ -40,7 +41,7 @@ def updateLoganne(type: str, humanReadable: str, level: str, url: str = None, **
 		payload["url"] = url
 	payload.update(extra_data)
 	try:
-		loganne_response = session.post(LOGANNE_ENDPOINT, json=payload)
+		loganne_response = session.post(LOGANNE_ENDPOINT, json=payload, timeout=TIMEOUT_SECONDS)
 		loganne_response.raise_for_status()
 	except requests.HTTPError:
 		_log_error("Loganne rejected {} event with status {}".format(type, loganne_response.status_code))
